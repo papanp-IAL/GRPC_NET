@@ -52,6 +52,8 @@ namespace GRPC.Controllers
             }
         }
 
+        
+
         private static WeatherForecast ToDto(Forecast f) => new()
         {
             Date = DateOnly.FromDateTime(f.Date.ToDateTime()),
