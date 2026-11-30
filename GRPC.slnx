@@ -1,4 +1,6 @@
 <Solution>
   <Project Path="GRPC/GRPC.csproj" />
   <Project Path="GRPC_B2B/GRPC_B2B.csproj" />
+  <Project Path="MulticontextDAL/MulticontextDAL.csproj" Id="03311d7c-629c-4c5a-a2b1-1a97da629944" />
+  <Project Path="multicontext_BLL/multicontext_BLL.csproj" Id="bc1457cf-925a-474e-8bb1-568079be2a8b" />
 </Solution>
