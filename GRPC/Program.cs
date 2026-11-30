@@ -8,6 +8,18 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+// Business layer (BLL registers the DAL contexts internally: one per schema / SQL login).
+// Provider comes from "Database:Provider" (SqlServer | PostgreSql | MySql | Oracle).
+// Schema names come from "DbSchemas" in appsettings; leave one empty to use the login's default schema.
+builder.Services.AddBusinessLayer(
+    builder.Configuration["Database:Provider"] ?? "SqlServer",
+    builder.Configuration.GetConnectionString("Schema1Db")
+        ?? throw new InvalidOperationException("ConnectionStrings:Schema1Db is not configured"),
+    builder.Configuration["DbSchemas:Schema1Db"],
+    builder.Configuration.GetConnectionString("Schema2Db")
+        ?? throw new InvalidOperationException("ConnectionStrings:Schema2Db is not configured"),
+    builder.Configuration["DbSchemas:Schema2Db"]);
+
 // Typed gRPC client for the partner API (GRPC_B2B). Injected as WeatherB2B.WeatherB2BClient.
 var b2b = builder.Configuration.GetSection("B2BClient");
 builder.Services

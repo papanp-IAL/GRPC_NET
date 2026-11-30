@@ -16,3 +16,43 @@ GET {{GRPC_HostAddress}}/B2BWeather?days=50
 Accept: application/json
 
 ###
+
+### ---------- MultiDB: Schema1 (User1Login) ----------
+POST {{GRPC_HostAddress}}/api/AppLog/schema1
+Content-Type: application/json
+
+{ "name": "first log from schema1" }
+
+###
+GET {{GRPC_HostAddress}}/api/AppLog/schema1
+Accept: application/json
+
+### ---------- MultiDB: Schema2 (User2Login) ----------
+POST {{GRPC_HostAddress}}/api/AppLog/schema2
+Content-Type: application/json
+
+{ "appId": 1, "name": "first log from schema2" }
+
+###
+GET {{GRPC_HostAddress}}/api/AppLog/schema2
+Accept: application/json
+
+### Validation (BLL) -> expect 400
+POST {{GRPC_HostAddress}}/api/AppLog/schema1
+Content-Type: application/json
+
+{ "name": "   " }
+
+###
+
+### ---------- Join: Schema1 INNER JOIN Schema2 ON AppId ----------
+GET {{GRPC_HostAddress}}/api/AppLog/joined?page=1&pageSize=50
+Accept: application/json
+
+### Insert into BOTH schemas with the same AppId
+POST {{GRPC_HostAddress}}/api/AppLog/joined
+Content-Type: application/json
+
+{ "schema1Name": "order from schema1", "schema2Name": "order from schema2" }
+
+###

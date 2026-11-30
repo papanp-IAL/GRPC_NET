@@ -20,4 +20,8 @@
     <Protobuf Include="..\Protos\weather_b2b.proto" GrpcServices="Client" Link="Protos\weather_b2b.proto" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\multicontext_BLL\multicontext_BLL.csproj" />
+  </ItemGroup>
+
 </Project>
